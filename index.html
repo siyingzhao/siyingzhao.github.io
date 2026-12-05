@@ -52,7 +52,7 @@
       color-scheme: dark;
     }
     * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
     body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 var(--sans); transition: background-color .2s ease, color .2s ease; }
     main { max-width: 800px; margin: 0 auto; padding: 32px 24px 48px; }
     a { color: var(--link); text-decoration: none; }
@@ -62,7 +62,7 @@
     .theme-toggle { position: fixed; top: 12px; right: 16px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--rule); border-radius: 50%; background: var(--bg); color: var(--muted); cursor: pointer; z-index: 100; }
 
     .topnav { position: sticky; top: 0; z-index: 90; background: var(--bg); border-bottom: 1px solid var(--rule); }
-    .topnav-inner { max-width: 800px; margin: 0 auto; padding: 0 24px; display: flex; gap: 0; }
+    .topnav-inner { max-width: 800px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-evenly; }
     .topnav a { display: block; padding: 10px 14px; font-size: 14px; color: var(--muted); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
     .topnav a:hover, .topnav a:focus-visible { color: var(--text); text-decoration: none; border-bottom-color: var(--text); }
     .theme-toggle:hover, .theme-toggle:focus-visible { color: var(--hover); border-color: currentColor; }
@@ -121,6 +121,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       body { transition: none; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
@@ -192,6 +193,20 @@
           <p class="pub-desc">A language-conditioned robotic drawing benchmark. Starting from the same blank canvas, a robot arm draws the object or spatial composition described by language. With 28,200 simulated demonstrations across 282 tasks, we evaluate five representative VLA models on data scaling, language grounding and multimodal behavior, and deploy a trained policy on a real Franka Panda arm.</p>
         </div>
       </article>
+    </section>
+
+    <section aria-labelledby="talks">
+      <h2 id="talks">Talks</h2>
+      <ul class="news">
+        <li>
+          <time datetime="2026-11">Nov. 2026</time>
+          <div>
+            <strong>BURGER: Benchmarking and Understanding Robotic Generalization via Embodied Drawing</strong><br>
+            <span style="color:var(--muted)">RLChina Paper Seminar, Episode 175</span><br>
+            <a href="http://rlchina.org/topic/1107">Event page</a> / <a href="https://www.bilibili.com/video/BV1xMsm6zEE2">Bilibili</a>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <section aria-labelledby="honors">
