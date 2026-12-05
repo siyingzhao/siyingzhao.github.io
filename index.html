@@ -79,8 +79,8 @@
     .links .sep { margin: 0 10px; color: var(--rule); }
     .avatar { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--card); }
 
-    section { margin-top: 64px; scroll-margin-top: 56px; }
-    h2 { font-family: var(--serif); font-size: 24px; font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+    section { margin-top: 64px; scroll-margin-top: 72px; }
+    h2 { font-family: var(--serif); font-size: 24px; font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--rule); scroll-margin-top: 72px; }
 
     .news, .awards { list-style: none; margin: 18px 0 0; padding: 0; }
     .news li, .awards li { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 4px 0; }
@@ -234,6 +234,18 @@
         const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
         root.dataset.theme = next;
         try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+
+      // Smooth scroll with exact offset: nav height + 16px breathing room.
+      document.querySelectorAll('.topnav a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const target = document.querySelector(a.getAttribute('href'));
+          if (!target) return;
+          e.preventDefault();
+          const navH = document.querySelector('.topnav').getBoundingClientRect().height;
+          const y = target.getBoundingClientRect().top + window.scrollY - navH - 16;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        });
       });
     })();
   </script>
