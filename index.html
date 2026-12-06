@@ -103,6 +103,9 @@
     .pub-links a { padding: 1px 12px; border: 1px solid var(--rule); border-radius: 999px; }
     .pub-links a:hover, .pub-links a:focus-visible { border-color: currentColor; text-decoration: none; }
     .pub-desc { margin-top: 12px; font-size: 15px; }
+    .pub-media.contain { display: grid; place-items: center; padding: 14px; border: 1px solid var(--rule); }
+    .pub-media.contain img { height: auto; object-fit: contain; }
+    .pub-meta { margin-top: 4px; color: var(--muted); font-size: 14px; }
 
     .prose { margin-top: 18px; }
 
@@ -110,7 +113,9 @@
 
     @media (max-width: 640px) {
       main { padding: 24px 20px 32px; }
-      .topnav a { padding: 8px 10px; font-size: 13px; }
+      .topnav-inner { justify-content: flex-start; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
+      .topnav-inner::-webkit-scrollbar { display: none; }
+      .topnav a { padding: 8px 9px; font-size: 13px; }
       .intro { grid-template-columns: 1fr; gap: 20px; }
       .avatar { order: -1; max-width: 240px; }
       .name { font-size: 32px; }
@@ -131,6 +136,7 @@
       <a href="#updates">Updates</a>
       <a href="#research">Research</a>
       <a href="#talks">Talks</a>
+      <a href="#open-source">Open Source</a>
       <a href="#honors">Honors</a>
       <a href="#sports">Sports</a>
     </div>
@@ -206,6 +212,23 @@
           </div>
         </li>
       </ul>
+    </section>
+
+    <section aria-labelledby="open-source">
+      <h2 id="open-source">Open Source</h2>
+      <article class="pub">
+        <a class="pub-media contain" href="https://github.com/siyingzhao/Office_Toolbar_for_mac" tabindex="-1" aria-hidden="true">
+          <img src="images/office-toolbar.png" width="786" height="180" alt="" loading="lazy">
+        </a>
+        <div>
+          <h3 class="pub-title"><a href="https://github.com/siyingzhao/Office_Toolbar_for_mac">Office Toolbar for Mac</a></h3>
+          <p class="pub-meta">Swift · macOS · MIT License</p>
+          <p class="pub-desc">Brings the Windows-style floating mini toolbar to Word, PowerPoint and Excel on Mac: select text and the formatting controls appear right next to the cursor.</p>
+          <p class="pub-links">
+            <a href="https://github.com/siyingzhao/Office_Toolbar_for_mac">GitHub</a>
+          </p>
+        </div>
+      </article>
     </section>
 
     <section aria-labelledby="honors">
